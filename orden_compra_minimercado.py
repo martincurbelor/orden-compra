@@ -22,18 +22,21 @@ import holidays
 import warnings
 import os
 from datetime import datetime, timedelta
+from dotenv import load_dotenv
 
 warnings.filterwarnings("ignore")
 
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+
 # ─────────────────────────────────────────────
-# CONFIG — editar antes de correr
+# CONFIG
 # ─────────────────────────────────────────────
 DB_CONFIG = {
-    "host":     "localhost",
-    "port":     3306,
-    "user":     "root",
-    "password": "root",           # tu password MySQL
-    "database": "ventas_axion",
+    "host":     os.getenv("DB_HOST", "localhost"),
+    "port":     int(os.getenv("DB_PORT", 3306)),
+    "user":     os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME", "ventas_axion"),
 }
 
 CATEGORIAS_EXCLUIR = ["COMBUSTIBLE"]
